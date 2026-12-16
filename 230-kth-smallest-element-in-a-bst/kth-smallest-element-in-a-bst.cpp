@@ -11,17 +11,43 @@
  */
 class Solution {
 public:
-    void Inorder(TreeNode* root, vector<int> & arr){
-        if(root == NULL){
-            return;
+    int morristraversal(TreeNode*root, int k){
+        int answer = -1;
+        TreeNode* curr = root;
+        int cnt = 0;
+        while(curr!=NULL){
+            if(curr->left == NULL){
+                cnt++;
+                if(cnt == k){
+                    answer = curr->val;
+                }
+                curr = curr->right;
+            }
+            else{
+                TreeNode* prev = curr->left;
+                while(prev->right!=NULL && prev->right!=curr){
+                    prev = prev->right;
+                }
+                if(prev->right == NULL){
+                    prev->right = curr;
+                    curr = curr->left;
+                }
+                else{
+                    prev->right = NULL;
+                    cnt++;
+                    if(cnt == k){
+                        answer = curr->val;
+                    }
+                    curr = curr->right;
+                }
+            }
         }
-        Inorder(root->left,arr);
-        arr.push_back(root->val);
-        Inorder(root->right,arr);
+        return answer;
     }
     int kthSmallest(TreeNode* root, int k) {
-        vector<int> arr;
-        Inorder(root,arr);
-        return arr[k-1];
+       
+      int ans = morristraversal(root,k);
+       return ans;
+
     }
 };
